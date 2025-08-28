@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Plan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d0d2b, #2e0854);
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+    }
+
+    /* White cards on dark bg */
+    .card {
+      background: #ffffff;
+      color: #333;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+    }
+
+    /* Headings */
+    h2,
+    h5 {
+      font-weight: 600;
+    }
+
+    /* Form controls styling */
+    .form-control,
+    .form-select {
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      color: #333;
+      border-radius: 10px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #6f42c1;
+      box-shadow: 0 0 8px rgba(111, 66, 193, 0.6);
+    }
+
+    /* Custom button */
+    .btn-custom {
+      background: linear-gradient(90deg, #6f42c1, #9c27b0);
+      border: none;
+      color: #fff;
+      font-weight: 500;
+      padding: 10px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(90deg, #5a32a3, #7a1ea3);
+    }
+
+    /* AI Response box */
+    .ai-response {
+      background: #ffffff;
+      color: #333;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      min-height: 300px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container py-5">
+    <h2 class="text-center mb-5">📚 Your Personal AI Tutor – Study Plan Generator</h2>
+    <div class="row g-4">
+
+      <!-- Left: Form -->
+      <div class="col-md-4">
+        <div class="card">
+          <h5 class="mb-3">Upload & Plan</h5>
+          <form action="/plan" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label for="fileUpload" class="form-label">Upload Your File (Syllabus/Notes)</label>
+              <input class="form-control" type="file" name="syllabus" accept=".pdf,.doc,.docx" required>
+            </div>
+            <div class="mb-3">
+              <label for="days" class="form-label">Set Study Duration</label>
+              <select class="form-select" name="days" id="days" required>
+                <option value="7">7 Days</option>
+                <option value="15">15 Days</option>
+                <option value="30">30 Days</option>
+                <option value="90">3 Months</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-custom w-100">✨ Generate Study Plan</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: AI Response -->
+      <div class="col-md-8">
+        <div class="ai-response">
+          <h5 class="mb-3 fw-bold text-primary">📑 AI-Generated Study Schedule</h5>
+
+          <% if (plan && plan.schedule) { %>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Day</th>
+                    <th>Topics</th>
+                    <th>Important Notes</th>
+                    <th>Free Resources</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% plan.schedule.forEach(day=> { %>
+                    <tr>
+                      <td class="fw-bold text-center">
+                        <%= day.day %>
+                      </td>
+                      <td>
+                        <ul class="list-unstyled mb-0">
+                          <% day.topics.forEach(t=> { %>
+                            <li>✅ <strong>
+                                <%= t %>
+                              </strong></li>
+                            <% }) %>
+                        </ul>
+                      </td>
+                      <td>
+                        <ul class="list-unstyled mb-0">
+                          <% day.important.forEach(i=> { %>
+                            <li>⭐ <em>
+                                <%= i %>
+                              </em></li>
+                            <% }) %>
+                        </ul>
+                      </td>
+                      <td>
+                        <ul class="list-unstyled mb-0">
+                          <% if (day.resources && day.resources.length> 0) { %>
+                            <ul>
+                              <% day.resources.forEach(r=> { %>
+                                <li><a href="<%= r.url %>" target="_blank">
+                                    <%= r.title %>
+                                  </a></li>
+                                <% }) %>
+                            </ul>
+                            <% } else { %>
+                              <span class="text-muted">No resources provided</span>
+                              <% } %>
+                        </ul>
+                      </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+              </table>
+            </div>
+            <% } else { %>
+              <p class="text-muted">✨ Your personalized plan will appear here after submitting.</p>
+              <% } %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+
+</html>
